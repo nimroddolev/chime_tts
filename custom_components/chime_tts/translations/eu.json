@@ -1,0 +1,480 @@
+{
+  "config": {
+    "step": {
+      "no_tts_platforms": {
+        "title": "Chime TTS",
+        "description": "ℹ️ Ez da TTS plataformarik aurkitu.\n\nChime TTS integrazioak zure Home Assistant instantzian lehendik instalatutako TTS plataformak erabiltzen ditu.\n\nGehitu gutxienez 1 TTS plataforma erabiltzen hasteko.\n\nXehetasun gehiago nahi badituzu, irakurri dokumentazioa."
+      }
+    }
+  },
+  "services": {
+    "clear_cache": {
+      "name": "Hustu cachea",
+      "description": "Chime TTS-k sortutako eta tokiko cachean gordetako TTS audio-fitxategi guztiak kentzen ditu",
+      "fields": {
+        "clear_chimes_cache": {
+          "name": "Abisu-soinuen aldi baterako cachea",
+          "description": "Kendu Chime TTS-k deskargatutako abisu-soinuen tokiko fitxategiak cachetik"
+        },
+        "clear_temp_tts_cache": {
+          "name": "Chime TTS-ren aldi baterako cachea",
+          "description": "Kendu Chime TTS-ren cachean gordetako aldi baterako tokiko audio-fitxategiak"
+        },
+        "clear_www_tts_cache": {
+          "name": "Chime TTS-ren cache publikoki eskuragarria",
+          "description": "Kendu Chime TTS-ren cachean gordetako audio-fitxategi publikoki eskuragarriak"
+        },
+        "clear_ha_tts_cache": {
+          "name": "Home Assistant-en TTS cachea",
+          "description": "Kendu Home Assistant-en TTS cachean gordetako TTS audio-fitxategiak"
+        }
+      }
+    },
+    "replay": {
+      "name": "Errepikatu",
+      "description": "Errepikatu chime_tts.say ekintzari egindako azken deia parametro berberekin"
+    },
+    "say": {
+      "name": "Esan",
+      "description": "Erreproduzitu audio-fitxategi bat TTS audioaren aurretik",
+      "fields": {
+        "chime_path": {
+          "name": "Abisu-soinuaren bidea",
+          "description": "TTS audioaren aurretik erreproduzitzeko audio-fitxategi aurrezarri edo pertsonalizatua"
+        },
+        "end_chime_path": {
+          "name": "Amaierako abisu-soinuaren bidea",
+          "description": "TTS audioaren ondoren erreproduzitzeko audio-fitxategi aurrezarri edo pertsonalizatua"
+        },
+        "offset": {
+          "name": "Desplazamendua",
+          "description": "Atzerapen bat gehitzen du audio-segmentuen artean balioa > 0 denean, edo audio-segmentuak gainjartzen ditu balioa < 0 denean."
+        },
+        "initial_delay": {
+          "name": "Hasierako atzerapena",
+          "description": "Audioaren hasieran gehitutako hasierako atzerapena (milisegundotan)"
+        },
+        "final_delay": {
+          "name": "Amaierako atzerapena",
+          "description": "Audioaren amaieran gehitutako amaierako atzerapena (milisegundotan)"
+        },
+        "message": {
+          "name": "Mezua",
+          "description": "TTS audio bihurtutako testua",
+          "example": "Kaixo"
+        },
+        "tts_platform": {
+          "name": "TTS plataforma",
+          "description": "TTS audioa sortzeko erabiltzen den TTS plataforma"
+        },
+        "tts_speed": {
+          "name": "TTS abiadura",
+          "description": "Ezarri TTS audioaren abiadura jatorrizkoaren 1% eta 500% artean"
+        },
+        "tts_pitch": {
+          "name": "TTS tonua",
+          "description": "Aldatu TTS tonua tonuerditan. Balio negatiboekin tonua baxuagoa da, eta positiboekin altuagoa"
+        },
+        "volume_level": {
+          "name": "Bolumen-maila",
+          "description": "Audioa erreproduzitzean erabiliko den bolumena"
+        },
+        "join_players": {
+          "name": "Elkartu erreproduzigailuak",
+          "description": "Elkartu media_player entitateak aldi berean erreproduzitzeko (bozgorailu bateragarrietan)"
+        },
+        "unjoin_players": {
+          "name": "Banandu erreproduzigailuak",
+          "description": "Askatu elkartutako media_player entitateak erreprodukzioaren ondoren"
+        },
+        "cache": {
+          "name": "Cachea",
+          "description": "Sortutako audio-fitxategia tokiko cache batean gorde/berrerabili edo ez"
+        },
+        "announce": {
+          "name": "Iragarpena",
+          "description": "Jaitsi erreproduzitzen ari den audioaren bolumena iragarpenean zehar (gailu bateragarrietan)"
+        },
+        "fade_audio": {
+          "name": "Apaldu audioaren bolumena",
+          "description": "Jaitsi pixkanaka erreproduzitzen ari den audioaren bolumena iragarpenean zehar, eta igo berriro pixkanaka amaitzean (gailu bateragarrietan)"
+        },
+        "language": {
+          "name": "Hizkuntza",
+          "description": "TTS hizkuntza (Google Translate, Microsoft Edge TTS eta Nabu Casa Cloud TTS-ek onartua)"
+        },
+        "tld": {
+          "name": "TLD",
+          "description": "Dialektoa (Google Translate-k onartua)"
+        },
+        "voice": {
+          "name": "Ahotsa",
+          "description": "Zehaztu TTS audioaren ahotsa (TTS plataforma bateragarrietan)"
+        },
+        "options": {
+          "name": "Aukerak",
+          "description": "TTS zerbitzuei pasatzeko YAML aukerak (`tld` eta `voice` eremuak gainidazten dituzte)"
+        },
+        "audio_conversion": {
+          "name": "Audio-bihurketa",
+          "description": "Bihurtu audioa Alexa bozgorailuen eskakizunetara egokitzeko, edo erabili zure FFmpeg argumentuak"
+        }
+      }
+    },
+    "say_url": {
+      "name": "Sortu audioa eta lortu URLa",
+      "description": "Audio-fitxategi bat sortzen du `chime_tts.say` ekintzarekin, eta kanpoko URL bat edo tokiko fitxategi-bide bat itzultzen du, konfigurazioan ezarritako karpetaren arabera",
+      "fields": {
+        "chime_path": {
+          "name": "Abisu-soinuaren bidea",
+          "description": "TTS audioaren aurretik erreproduzitzeko audio-fitxategi aurrezarri edo pertsonalizatua"
+        },
+        "end_chime_path": {
+          "name": "Amaierako abisu-soinuaren bidea",
+          "description": "TTS audioaren ondoren erreproduzitzeko audio-fitxategi aurrezarri edo pertsonalizatua"
+        },
+        "offset": {
+          "name": "Desplazamendua",
+          "description": "Atzerapen bat gehitzen du audio-segmentuen artean balioa > 0 denean, edo audio-segmentuak gainjartzen ditu balioa < 0 denean."
+        },
+        "initial_delay": {
+          "name": "Hasierako atzerapena",
+          "description": "Audioaren hasieran gehitutako hasierako atzerapena (milisegundotan)"
+        },
+        "final_delay": {
+          "name": "Amaierako atzerapena",
+          "description": "Audioaren amaieran gehitutako amaierako atzerapena (milisegundotan)"
+        },
+        "message": {
+          "name": "Mezua",
+          "description": "TTS audio bihurtutako testua",
+          "example": "Kaixo"
+        },
+        "tts_platform": {
+          "name": "TTS plataforma",
+          "description": "TTS audioa sortzeko erabiltzen den TTS plataforma"
+        },
+        "tts_speed": {
+          "name": "TTS abiadura",
+          "description": "Ezarri TTS audioaren abiadura jatorrizkoaren 1% eta 500% artean"
+        },
+        "tts_pitch": {
+          "name": "TTS tonua",
+          "description": "Aldatu TTS tonua tonuerditan. Balio negatiboekin tonua baxuagoa da, eta positiboekin altuagoa"
+        },
+        "cache": {
+          "name": "Cachea",
+          "description": "Sortutako audio-fitxategia tokiko cache batean gorde/berrerabili edo ez"
+        },
+        "language": {
+          "name": "Hizkuntza",
+          "description": "TTS hizkuntza (Google Translate, Microsoft Edge TTS eta Nabu Casa Cloud TTS-ek onartua)"
+        },
+        "tld": {
+          "name": "TLD",
+          "description": "Dialektoa (Google Translate-k onartua)"
+        },
+        "voice": {
+          "name": "Ahotsa",
+          "description": "Zehaztu TTS audioaren ahotsa (TTS plataforma bateragarrietan)"
+        },
+        "options": {
+          "name": "Aukerak",
+          "description": "TTS zerbitzuei pasatzeko YAML aukerak (`tld` eta `voice` eremuak gainidazten dituzte)"
+        },
+        "audio_conversion": {
+          "name": "Audio-bihurketa",
+          "description": "Bihurtu audioa Alexa bozgorailuen eskakizunetara egokitzeko, edo erabili zure FFmpeg argumentuak"
+        }
+      }
+    }
+  },
+  "selector": {
+    "audio_conversion": {
+      "options": {
+        "alexa": "Alexa",
+        "custom": "Pertsonalizatua (ordeztu testu hau zure FFmpeg argumentuekin)"
+      }
+    },
+    "chime_paths": {
+      "options": {
+        "airport": "Aireportua",
+        "ba_dum_tss": "Ba-Dum Tss!",
+        "bells": "Kanpaiak",
+        "bells_2": "Kanpaiak 2",
+        "bright": "Distiratsua",
+        "chirp": "Txioa",
+        "choir": "Abesbatza",
+        "chord": "Akordea",
+        "classical": "Klasikoa",
+        "crickets": "Kilkerrak",
+        "ding_dong": "Ding Dong",
+        "doorbell": "Ateko txirrina",
+        "drumroll": "Danbor-erredoblea",
+        "dun_dun_dun": "Dun dun DUUUN!",
+        "error": "Errorea",
+        "fanfare": "Fanfarrea",
+        "glockenspiel": "Glockenspiel",
+        "hail": "Hail",
+        "knock": "Ate-kolpeak",
+        "marimba": "Marimba",
+        "mario_coin": "Marioren txanpona",
+        "microphone_tap": "Mikrofono-kolpea",
+        "tada": "Ta-da!",
+        "toast": "Toast",
+        "twenty_four": "Twenty Four",
+        "sad_trombone": "Tronboi tristea",
+        "soft": "Leuna",
+        "whistle": "Txistua"
+      }
+    }
+  },
+  "config_panel": {
+    "loading": {
+      "settings": "Chime TTS-ren ezarpenak kargatzen",
+      "profiles": "Jakinarazpen-profilak kargatzen...",
+      "logs": "Chime TTS-ren erregistro-gertaerak kargatzen...",
+      "items": "Elementuak kargatzen..."
+    },
+    "chapter": {
+      "settings": "Ezarpenak",
+      "configuration": "Konfigurazioa",
+      "configuration_description": "Ezarri Chime TTS-rako hornitzaile lehenetsiak, erreprodukzio-aukerak, karpeten bideak eta integrazio osoaren portaera.",
+      "profiles": "Profilak",
+      "session": "Saioa",
+      "project": "Proiektua"
+    },
+    "section": {
+      "notify_profiles_title": "Jakinarazpen-profilak",
+      "notify_profiles_description": "Sortu abisu-soinuen zerbitzu pertsonalizatuak Chime TTS jakinarazpenak automatizazioetan eta scriptetan erraz bidaltzeko.",
+      "logs_title": "Erregistroak",
+      "logs_description": "Berrikusi Home Assistant-en saio honetan jasotako Chime TTS gertaerak, ekintzak, sortutako multimedia eta prozesatu gabeko erregistro-irteera barne.",
+      "about_title": "Laguntza eta informazioa",
+      "about_description": "Aurkitu Chime TTS-ren dokumentaziorako, laguntzarako, akatsen berri emateko, eginbide-eskaeretarako eta proiektuari laguntzeko estekak."
+    },
+    "action": {
+      "reload": "Birkargatu",
+      "reset": "Berrezarri",
+      "reset_section": "Berrezarri atala",
+      "save": "Gorde",
+      "restart": "Berrabiarazi",
+      "restart_home_assistant": "Berrabiarazi Home Assistant",
+      "cancel": "Utzi",
+      "discard": "Baztertu",
+      "close": "Itxi",
+      "open": "Ireki",
+      "browse": "Arakatu",
+      "use_anyway": "Erabili hala ere",
+      "expand": "Zabaldu",
+      "collapse": "Tolestu",
+      "expand_all": "Zabaldu dena",
+      "collapse_all": "Tolestu dena",
+      "show_advanced": "Erakutsi aukera aurreratuak",
+      "hide_advanced": "Ezkutatu aukera aurreratuak",
+      "add_profile": "+ Gehitu profila",
+      "raw_logs": "Erregistro gordinak",
+      "copy_logs": "Kopiatu erregistroak",
+      "copy_yaml": "Kopiatu YAMLa",
+      "repeat": "Errepikatu",
+      "send": "Bidali",
+      "test": "Probatu",
+      "delete": "Ezabatu",
+      "rename": "Aldatu izena",
+      "refresh": "Freskatu",
+      "new_folder": "Karpeta berria",
+      "upload": "Igo",
+      "upload_files": "Igo fitxategiak",
+      "upload_folder": "Igo karpeta",
+      "create_folder": "Sortu karpeta",
+      "overwrite_existing": "Gainidatzi lehendik daudenak",
+      "upload_non_existing": "Igo lehendik ez dauden {count} fitxategiak",
+      "select_folder": "Hautatu karpeta",
+      "play_preview": "Erreproduzitu aurrebista",
+      "pause_preview": "Pausatu aurrebista",
+      "loading_preview": "Aurrebista kargatzen"
+    },
+    "aria": {
+      "collapse_section": "Tolestu atala",
+      "expand_section": "Zabaldu atala",
+      "collapse_named": "Tolestu {title}",
+      "expand_named": "Zabaldu {title}",
+      "collapse_profile": "Tolestu profila",
+      "expand_profile": "Zabaldu profila",
+      "open_help": "Ireki laguntza: {title}",
+      "open_raw_logs": "Ireki Home Assistant-en erregistro gordinak, Chime TTS-ra iragazita",
+      "play_logo_animation": "Erreproduzitu Chime TTS logotipoaren animazioa",
+      "logo": "Chime TTS logotipoa",
+      "collapse_log": "Tolestu erregistro-errenkada",
+      "expand_log": "Zabaldu erregistro-errenkada",
+      "close_test": "Itxi probako sarrera",
+      "test_profile": "Probatu profila",
+      "delete_profile": "Ezabatu profila",
+      "close_folder_browser": "Itxi karpeta-arakatzailea",
+      "more_actions": "Ekintza gehiago",
+      "open_named": "Ireki {title}",
+      "pause_named": "Pausatu {title}",
+      "play_named": "Erreproduzitu {title}",
+      "rename_named": "Aldatu izena: {title}",
+      "delete_named": "Ezabatu {title}",
+      "close_overwrite": "Itxi gainidazteko elkarrizketa-koadroa",
+      "confirm_restart": "Berretsi Home Assistant berrabiaraztea",
+      "unsaved_changes": "Gorde gabeko aldaketak"
+    },
+    "label": {
+      "required": "Derrigorrezkoa",
+      "enabled": "Gaituta",
+      "debug_logs": "Gaitu arazketa-erregistroa",
+      "target_media_players": "Helburuko multimedia-erreproduzigailuak",
+      "locations": "Kokapenak",
+      "current_folder": "Uneko karpeta",
+      "version": "{version} bertsioa",
+      "profile": "Profila {number}",
+      "log_event": "Erregistro-gertaera",
+      "audio_file": "audio-fitxategia",
+      "item": "elementua",
+      "this_item": "elementu hau",
+      "selected_folder": "hautatutako karpeta",
+      "new_name": "Izen berria",
+      "folder_name": "Karpetaren izena",
+      "add_media_player": "Gehitu multimedia-erreproduzigailua"
+    },
+    "placeholder": {
+      "service_name": "Zerbitzuaren izena",
+      "tts_text": "Idatzi TTS testua",
+      "search_folder": "Bilatu uneko karpetan",
+      "new_folder_name": "Karpeta berriaren izena",
+      "auto": "Auto{unit}"
+    },
+    "description": {
+      "target_media_players": "Hautatu multimedia-erreproduzigailuen entitateak, gailuak, eremuak, solairuak edo etiketak. Jakinarazpena exekutatzen denean ebazten dira.",
+      "add_media_player": "Gehitu multimedia-erreproduzigailuen helburu-iturri bat"
+    },
+    "title": {
+      "restart": "Home Assistant berrabiarazi?",
+      "save_changes": "Aldaketak gorde?",
+      "reset_changes": "Berrezarri aldaketak",
+      "rename_item": "Aldatu elementuaren izena",
+      "delete_item": "Ezabatu elementua",
+      "overwrite_files": "Lehendik dauden fitxategiak gainidatzi?"
+    },
+    "notice": {
+      "restart_required_title": "Berrabiarazi behar da",
+      "restart_required": "Karpetaren bidean edo edukian egindako edozein aldaketak berrabiaraztea eskatuko du eragina izateko.",
+      "restart_providers": "Home Assistant berrabiarazi behar da instalatu berri diren TTS hornitzaileak Chime TTS-n ager daitezen.",
+      "restart_saved": "Aldaketak gorde dira, baina ez dute eraginik izango Home Assistant berrabiarazi arte.",
+      "unsaved_changes": "Gorde gabeko aldaketak dituzu. Orri honetatik irten aurretik gorde nahi dituzu?",
+      "discard_changes": "Gorde gabeko aldaketak baztertu?",
+      "rename_item": "Aukeratu izen berri bat honentzat: {name}.",
+      "delete_item": "{name} ezabatu? Ekintza hau ezin da desegin.",
+      "upload_folder": "\"{source}\" karpeta ({count} fitxategi) \"{destination}\" karpetara igo?",
+      "upload_conflicts_all": "Fitxategi horiek dagoeneko badaude \"{destination}\" karpetan.",
+      "upload_conflicts": "Lehendik daudenak \"{destination}\" karpetan: {count} fitxategi."
+    },
+    "status": {
+      "changed": "Aldatuta",
+      "copied": "Kopiatuta",
+      "sent": "Bidalita",
+      "restarting": "Berrabiarazten...",
+      "restart_requested": "Home Assistant berrabiaraztea eskatu da."
+    },
+    "empty": {
+      "profiles": "Oraindik ez dago Chime TTS jakinarazpen-profilik konfiguratuta.",
+      "logs": "Oraindik ez da Chime TTS erregistrorik jaso Home Assistant-en saio honetan.",
+      "raw_logs": "Ez da erregistro gordinik jaso gertaera honetarako.",
+      "media_players": "Oraindik ez dago multimedia-erreproduzigailurik hautatuta.",
+      "folder": "Ez dago kokapen honekin bat datorren fitxategi edo karpetarik."
+    },
+    "picker": {
+      "audio_files_found": "Aurkitutako audio-fitxategiak: {count}",
+      "no_audio_files": "Ez da audio-fitxategirik aurkitu karpeta honetan."
+    },
+    "log": {
+      "integration_initiation": "Integrazioaren hasiera",
+      "notification": "Jakinarazpena",
+      "configuration_update": "Konfigurazioaren eguneratzea",
+      "action_call": "Ekintza-deia"
+    },
+    "validation": {
+      "required": "Eremu hau derrigorrezkoa da.",
+      "invalid_number": "Idatzi baliozko zenbaki bat.",
+      "invalid_yaml": "Idatzi baliozko YAML bat.",
+      "timeout": "Denbora-mugaren balioa baliogabea da.",
+      "timeout_sub": "Idatzi denbora-mugarako iraupen baliozko bat.",
+      "tts_platform_none": "Ez da TTS plataformarik hauteman. Gehitu lehenik TTS integrazio bat gutxienez.",
+      "tts_platform_select": "Ez da aurkitu hautatutako TTS plataforma.",
+      "temp_path": "Aldi baterako karpetak konfiguratutako multimedia-direktorio baten barruan egon behar du.",
+      "www_path": "say_url irteera-karpetak hauetako baten barruan egon behar du: kanpoko direktorio bat, /media edo /config/www."
+    },
+    "error": {
+      "load_panel": "Ezin izan da Chime TTS panela kargatu.",
+      "load_profiles": "Ezin izan dira jakinarazpen-profilak kargatu.",
+      "debug_logs": "Ezin izan da Chime TTS-ren arazketa-erregistroaren ezarpena eguneratu.",
+      "validate_folder": "Ezin da karpeta-bide hau balioztatu une honetan.",
+      "restart": "Ezin izan da Home Assistant berrabiaraztea eskatu.",
+      "copy_logs": "Ezin izan dira erregistroak arbelera kopiatu.",
+      "copy_yaml": "Ezin izan da YAMLa arbelera kopiatu.",
+      "repeat": "Ezin izan da ekintza hau errepikatu.",
+      "save": "Ezin izan dira Chime TTS-ren ezarpenak gorde.",
+      "browse_folders": "Ezin izan dira karpetak arakatu.",
+      "play_chime_preview": "Ezin izan da abisu-soinu honen aurrebista erreproduzitu.",
+      "play_audio_preview": "Ezin izan da audio honen aurrebista erreproduzitu.",
+      "browser_action": "Ezin izan da arakatzailearen ekintza hori osatu.",
+      "upload_files": "Ezin izan dira hautatutako fitxategiak igo.",
+      "folder_name_required": "Idatzi karpetaren izena.",
+      "new_name_required": "Idatzi izen berri bat.",
+      "folder_not_selectable": "Karpeta hori ezin da hautatu eremu honetarako.",
+      "send_notification": "Ezin izan da notify.{service} bidali."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Chime TTS-ren konfigurazioa",
+        "description": "## Gomendatua\r\n\r\n### Ireki [Chime TTS konfigurazio-panela]({panel_url}) esperientziarik onena izateko.\r\n\r\nKonfigurazio-panelak ezarpenen interfaze bisual osoagoa du, eta Chime TTS-ren ezarpenak kudeatzeko gomendatutako modua da. Home Assistant-en berezko elkarrizketa-koadro hau oinarrizko aukera gisa mantentzen da.\r\n\r\n`chime_tts.say` eta `chime_tts.say_url` ekintzen aukera konfiguragarriak behean daude erabilgarri.\r\n\r\nIrakurri [dokumentazioa]({documentation_url}) xehetasun gehiagorako",
+        "data": {
+          "queue_timeout": "Ekintzaren denbora-muga (segundotan)",
+          "tts_timeout": "TTS audioa sortzeko denbora-muga (segundotan)",
+          "tts_platform_key": "TTS plataforma lehenetsia",
+          "default_language_key": "Hizkuntza lehenetsia (TTS plataforma lehenetsia erabiltzean)",
+          "default_voice_key": "Ahots lehenetsia (TTS plataforma lehenetsia erabiltzean)",
+          "default_tld_key": "Dialekto lehenetsia (Google Translate TTS plataforma erabiltzean)",
+          "default_pre_script_key": "Erreprodukzioaren aurreko script lehenetsia",
+          "default_post_script_key": "Erreprodukzioaren ondorengo script lehenetsia",
+          "fallback_tts_platform_key": "Ordezko TTS plataforma",
+          "fallback_tts_cache_key": "Gorde cachean ordezko TTS plataformak sortutako audioa (lehenespenez desgaituta — cacheko audioa eskatutako plataformari lotuta dago; beraz, ordezkoaren audioa cachean gordez gero, haren ahotsa erabiltzen jarraituko da eskatutako plataforma berreskuratu ondoren ere)",
+          "fallback_tts_report_key": "Jakinarazi ordezko TTS plataformaren erabilera 'debug' erregistro-sarrera gisa (lehenetsia), 'warning' erregistro-sarrera gisa, 'notification' gisa, edo eskatutako plataformak berriro funtzionatzen duenean garbitzen den 'repair' arazo gisa",
+          "offset": "Abisu-soinuen eta TTS audioaren arteko desplazamendu-balio lehenetsia (milisegundotan)",
+          "crossfade": "Audio-segmentuen arteko trantsizio gurutzatuaren balio lehenetsia (milisegundotan)",
+          "fade_transition_key": "Bolumena pixkanaka aldatzeko trantsizioa (milisegundotan), `announce` eta `fade_audio` aukerekin erreproduzitzen ari den audioaren bolumena apaltzean",
+          "remove_temp_file_delay": "Aldi baterako fitxategiak kendu aurreko atzerapena (milisegundotan)",
+          "custom_chimes_path": "Abisu-soinu pertsonalizatuen audio-fitxategien karpeta-bidea",
+          "temp_chimes_path": "Deskargatutako abisu-soinuen audio-fitxategien karpeta-bidea",
+          "temp_path": "Aldi baterako TTS audio mp3 fitxategien karpeta-bidea",
+          "www_path": "`chime_tts.say_url` ekintzak sortutako Chime TTS mp3 fitxategien karpeta-bidea",
+          "add_cover_art": "Gehitu Chime TTS azala sortutako MP3 fitxategiei"
+        }
+      },
+      "restart_required": {
+        "title": "Abisu-soinu pertsonalizatuen karpeta",
+        "description": "🔄 Berrabiarazi behar da\n\nAbisu-soinu pertsonalizatuen karpetaren bidea aldatzeak (edo karpetan fitxategiak gehitzeak/kentzeak) Home Assistant berrabiaraztea eskatuko du."
+      }
+    },
+    "error": {
+      "timeout": "Denbora-mugaren balioa baliogabea da",
+      "timeout_sub": "Idatzi denbora-mugarako iraupen baliozko bat",
+      "invalid_number": "Idatzi baliozko zenbaki bat",
+      "tts_platform_none": "Ez da TTS plataformarik hauteman. Gehitu gutxienez 1 TTS integrazio.",
+      "tts_platform_select": "Ez da aurkitu TTS plataforma. Ziurtatu instalatuta dagoela hautatu aurretik.",
+      "multiple": "Hainbat arazo hauteman dira",
+      "invalid_chime_paths": "Abisu-soinu pertsonalizatuaren bide baliogabe bat hauteman da",
+      "temp_path": "Aldi baterako karpetak configuration.yaml fitxategiko homeassistant: media_dirs atalean zerrendatutako multimedia-direktorio baten azpikarpeta izan behar du",
+      "www_path": "chime_tts.say_url karpetak kanpoko direktorio baten azpikarpeta izan behar du, adib.: /config/www/chime_tts"
+    }
+  },
+  "issues": {
+    "fallback_tts_in_use": {
+      "title": "Chime TTS ordezko TTS plataforma erabiltzen ari da",
+      "description": "Eskatutako {primary_platform} TTS plataformak ezin izan du audiorik sortu; beraz, {fallback_platform} ordezko plataforma erabili da haren ordez. Arazo hau automatikoki konpontzen da {primary_platform} plataformak berriro audioa sortzen duenean."
+    }
+  }
+}
